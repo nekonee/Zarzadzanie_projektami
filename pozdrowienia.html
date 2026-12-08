@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DummyProject: zgłoszenie #2026 – pozdrowienia dla nekonee</title>
+<style>
+  :root {
+    --tlo: #1a1a1a; --tlo2: #2d2d2d; --karta: #252525; --tusz: #ffffff;
+    --tekst2: #cccccc; --szary: #a3a3a3; --ramka: #404040;
+    --akcent: #ff6b35; --akcent-jasny: #ff8c5a; --cien: rgba(0, 0, 0, 0.3);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--tusz); line-height: 1.6;
+    background: var(--tlo) radial-gradient(#2d2d2d 1px, transparent 1px) 0 0 / 22px 22px;
+    padding: 32px 16px 64px;
+  }
+  .kontener { max-width: 760px; margin: 0 auto; }
+  .pasek {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--szary);
+    margin-bottom: 12px;
+  }
+  .karta {
+    background: var(--karta); border: 1px solid var(--ramka); border-top: 3px solid var(--akcent);
+    border-radius: 10px; box-shadow: 0 10px 30px var(--cien); padding: 28px 30px; margin-bottom: 24px;
+  }
+  .etykiety { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .etykieta { font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 99px; }
+  .otwarte { background: rgba(255, 107, 53, 0.15); color: var(--akcent-jasny); border: 1px solid var(--akcent); }
+  .krytyczny { background: var(--akcent); color: #fff; }
+  .serce { background: var(--tlo2); color: var(--tekst2); border: 1px solid var(--ramka); }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  h1 .nr { color: var(--akcent); font-weight: 400; }
+  .meta { color: var(--szary); font-size: 14px; margin-bottom: 20px; }
+  .meta b { color: var(--akcent-jasny); }
+  h2 { font-size: 15px; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--akcent-jasny); }
+  p { line-height: 1.6; margin: 0 0 12px; color: var(--tekst2); }
+  p b { color: var(--tusz); }
+  .wyroznienie { color: var(--tusz); font-weight: 600; background: linear-gradient(transparent 62%, rgba(255, 107, 53, 0.45) 62%); }
+  .lista { list-style: none; padding: 0; margin: 0; }
+  .lista li { padding: 6px 0 6px 30px; position: relative; line-height: 1.5; color: var(--tekst2); }
+  .lista li::before {
+    content: ""; position: absolute; left: 0; top: 9px; width: 16px; height: 16px;
+    border: 2px solid var(--ramka); border-radius: 4px; background: var(--tlo2);
+  }
+  .lista li.zrobione::before { background: var(--akcent); border-color: var(--akcent); }
+  .lista li.zrobione { color: var(--szary); text-decoration: line-through; }
+  .lista li b { color: var(--akcent-jasny); }
+  .gantt { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--tekst2); }
+  .wiersz { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 10px; margin: 6px 0; }
+  .tor { height: 18px; background: var(--tlo2); border-radius: 6px; position: relative; overflow: hidden; }
+  .belka { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+  .osie { display: grid; grid-template-columns: 170px 1fr; gap: 10px; color: var(--szary); font-size: 11px; }
+  .osie div:last-child { display: flex; justify-content: space-between; }
+  .ankieta { display: grid; gap: 10px; }
+  .ankieta button {
+    text-align: left; font: inherit; color: var(--tusz); padding: 12px 16px; border-radius: 8px;
+    border: 1px solid var(--ramka); background: var(--tlo2); cursor: pointer;
+    transition: transform .1s, border-color .2s, background .2s;
+  }
+  .ankieta button:hover { transform: translateY(-2px); border-color: var(--akcent); }
+  .ankieta button.wybrane { background: var(--akcent); border-color: var(--akcent); color: #fff; }
+  #odpowiedz { min-height: 24px; margin-top: 12px; font-weight: 600; color: var(--akcent-jasny); }
+  .komentarz { display: flex; gap: 14px; margin-top: 8px; }
+  .awatar {
+    flex: 0 0 44px; height: 44px; border-radius: 50%;
+    background: var(--akcent); color: #fff; display: grid; place-items: center; font-weight: 700;
+  }
+  .dymek { background: var(--tlo2); border: 1px solid var(--ramka); border-radius: 10px; padding: 12px 16px; flex: 1; color: var(--tekst2); }
+  .dymek b { display: block; margin-bottom: 4px; color: var(--tusz); }
+  .stopka { text-align: center; color: var(--szary); font-size: 13px; }
+  .stopka code { background: var(--tlo2); color: var(--akcent-jasny); padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 560px) { .wiersz, .osie { grid-template-columns: 110px 1fr; } h1 { font-size: 24px; } .karta { padding: 22px 20px; } }
+</style>
+</head>
+<body>
+<div class="kontener">
+
+  <div class="pasek">
+    <span>📁 DummyProject / zgłoszenia</span>
+    <span>ostatnia aktywność w repo: 25.10.2017</span>
+  </div>
+
+  <div class="karta">
+    <div class="etykiety">
+      <span class="etykieta otwarte">● Otwarte</span>
+      <span class="etykieta krytyczny">priorytet: krytyczny</span>
+      <span class="etykieta serce">dział: przyjaźń</span>
+    </div>
+    <h1>Hej nekonee, co u Ciebie słychać? <span class="nr">#2026</span></h1>
+    <div class="meta">Zgłasza: Mateusz B. (Kazah), DataBase Mantainer · przypisane do: <b>nekonee</b></div>
+
+    <h2>Opis problemu</h2>
+    <p>
+      Podczas rutynowego przeglądu starych repozytoriów Database Mantainer wykrył poważną anomalię:
+      projekt <b>DummyProject</b> od <span class="wyroznienie">ponad 9 lat</span> ma status
+      „1 started, 0/1 finished”, a punkt „ASAP – start working” wciąż czeka na realizację.
+    </p>
+    <p>
+      Nie to jest jednak problemem krytycznym. Problemem krytycznym jest to, że
+      <span class="wyroznienie">nie wiem, co u Ciebie słychać</span>. Baza danych w tej sprawie jest pusta,
+      a jako Database Mantainer nie mogę tego tak zostawić.
+    </p>
+
+    <h2>Kroki do odtworzenia</h2>
+    <ul class="lista">
+      <li class="zrobione">Założyć zespół na zajęciach z zarządzania projektami</li>
+      <li class="zrobione">Napisać README z kalendarzem i listą zadań</li>
+      <li class="zrobione">Zaplanować „3 weeks from now – finish the second project”</li>
+      <li>Skończyć pierwszy projekt (w trakcie od 2017 r., nie poganiamy)</li>
+      <li>Dowiedzieć się, co u nekonee słychać ← <b>jesteśmy tutaj</b></li>
+    </ul>
+  </div>
+
+  <div class="karta">
+    <h2 style="margin-top:0">Harmonogram (zaktualizowany)</h2>
+    <div class="gantt">
+      <div class="wiersz"><span>Start projektu</span><div class="tor"><div class="belka" style="left:0;width:4%;background:#a3a3a3"></div></div></div>
+      <div class="wiersz"><span>„3 weeks from now”</span><div class="tor"><div class="belka" style="left:2%;width:94%;background:linear-gradient(90deg,#404040,var(--akcent))"></div></div></div>
+      <div class="wiersz"><span>Pozdrowienia</span><div class="tor"><div class="belka" style="left:96%;width:4%;background:var(--akcent-jasny)"></div></div></div>
+      <div class="wiersz"><span>Twoja odpowiedź</span><div class="tor"><div class="belka" style="left:98%;width:2%;background:#fff"></div></div></div>
+      <div class="osie"><div></div><div><span>2017</span><span>2020</span><span>2023</span><span>2026</span></div></div>
+    </div>
+    <p style="margin-top:14px;color:var(--szary);font-size:14px">
+      Opóźnienie względem planu: ok. 470 tygodni. Uznajemy je za mieszczące się w normie branżowej.
+    </p>
+  </div>
+
+  <div class="karta">
+    <h2 style="margin-top:0">Ankieta statusowa: co u Ciebie?</h2>
+    <div class="ankieta">
+      <button data-o="Świetnie, czekamy na szczegóły w komentarzu!">🚀 Wszystko idzie zgodnie z planem (w przeciwieństwie do DummyProject)</button>
+      <button data-o="Rozumiemy. Tu też projekt ma status „started” od 2017 r.">🛠️ W trakcie, jak każdy porządny projekt</button>
+      <button data-o="Jako Database Mantainer zapisuję: dużo nowego. Proszę o raport!">📦 Dużo się działo, trzeba by to opisać w osobnym README</button>
+      <button data-o="Najlepsza odpowiedź. Pisz, kiedy chcesz!">☕ Opowiem przy kawie / na czacie</button>
+    </div>
+    <div id="odpowiedz"></div>
+  </div>
+
+  <div class="karta">
+    <h2 style="margin-top:0">Podzadanie: reszta zespołu</h2>
+    <p>
+      Przy okazji otwieram podzadanie o niższym priorytecie (nekonee ma pierwszeństwo, tak stoi w regulaminie).
+      Pozostali członkowie zespołu DummyProject też są proszeni o raport statusowy:
+    </p>
+    <ul class="lista">
+      <li><b>Damian J.</b>, UI/UX Designer: czy interfejs życia nadal jest intuicyjny? Co u Ciebie słychać?</li>
+      <li><b>Bartłomiej W.</b>, WebDeveloper: czy wszystko się kompiluje, w kodzie i poza nim? Co u Ciebie słychać?</li>
+    </ul>
+    <p style="margin-top:10px;color:var(--szary);font-size:14px">
+      Odpowiedzi przyjmujemy w dowolnej kolejności. Termin: „ASAP”, czyli według tradycji zespołu w ciągu najbliższych 9 lat.
+    </p>
+  </div>
+
+  <div class="karta">
+    <h2 style="margin-top:0">Komentarze</h2>
+    <div class="komentarz">
+      <div class="awatar">MB</div>
+      <div class="dymek">
+        <b>Kazah (Mateusz) skomentował</b>
+        Cześć! Trafiłem na nasze stare repo z zajęć i od razu przypomniał mi się cały zespół.
+        Mam nadzieję, że wszystko u Ciebie dobrze. Daj znać, co słychać, co robisz i jak Ci się wiedzie.
+        Pozdrawiam serdecznie! 👋
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--szary);font-size:14px">
+      Odpowiedzieć można w komentarzu pod tym pull requestem albo, zgodnie z README,
+      „Open an issue. or Write to us on Riot.” 😉
+    </p>
+  </div>
+
+  <p class="stopka">Zgłoszenie zostanie zamknięte po otrzymaniu odpowiedzi. Status: <code>czeka na nekonee</code></p>
+</div>
+
+<script>
+  document.querySelectorAll('.ankieta button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.ankieta button').forEach(function (x) { x.classList.remove('wybrane'); });
+      b.classList.add('wybrane');
+      document.getElementById('odpowiedz').textContent = b.dataset.o;
+    });
+  });
+</script>
+</body>
+</html>
